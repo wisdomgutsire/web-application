@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Atelier Vogue | Dashboard{% endblock %}
+
+{% block content %}
+<button type="button" class="cart-fab" data-cart-toggle aria-label="Open cart">
+    <span class="cart-icon" aria-hidden="true">🛒</span>
+    <span class="cart-count" data-cart-count>0</span>
+</button>
+
+<div class="cart-overlay" data-cart-overlay></div>
+<aside class="cart-panel" data-cart-panel>
+    <div class="cart-head">
+        <h3>Your Cart</h3>
+        <button type="button" class="cart-close" data-cart-close aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-body">
+        <p class="cart-empty" data-cart-empty>No items added yet.</p>
+        <ul class="cart-items" data-cart-items></ul>
+    </div>
+    <div class="cart-foot">
+        <p>Total: <strong data-cart-total>$0.00</strong></p>
+        <button type="button" class="btn-primary cart-checkout-btn" data-cart-checkout>Checkout</button>
+    </div>
+</aside>
+
+<section class="sale-hero reveal-item is-visible">
+    <p class="eyebrow">Private Member Sale</p>
+    <h2>Welcome, {{ user['full_name'] }}. Explore pieces on special pricing.</h2>
+    <p class="muted">Signed in as {{ user['email'] }}</p>
+</section>
+
+<section class="sale-catalog" data-sale-catalog>
+    {% for item in sale_items %}
+    <article class="sale-card" data-slide-dir="{{ 'left' if loop.index % 2 else 'right' }}">
+        <div class="sale-visual" style="background: {{ item['accent'] }};">
+            <img src="{{ item['image_url'] }}" alt="{{ item['name'] }}" loading="lazy" referrerpolicy="no-referrer">
+            <span class="stock-tag">Stock image · {{ item['source'] }}</span>
+        </div>
+        <div class="sale-details">
+            <p class="eyebrow">{{ item['category'] }}</p>
+            <h3>{{ item['name'] }}</h3>
+            <p class="price-row">
+                <span class="sale-price">{{ item['price'] }}</span>
+                <span class="old-price">{{ item['old_price'] }}</span>
+            </p>
+            <button
+                type="button"
+                class="btn-secondary add-cart-btn"
+                data-add-cart
+                data-name="{{ item['name'] }}"
+                data-price="{{ item['price'] }}"
+            >
+                Add to Cart
+            </button>
+        </div>
+    </article>
+    {% endfor %}
+</section>
+
+<section class="sale-footer-note">
+    <a class="btn-secondary" href="{{ url_for('logout') }}">Sign Out</a>
+</section>
+{% endblock %}

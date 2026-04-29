@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Atelier Vogue | Create Account{% endblock %}
+
+{% block content %}
+<section class="auth-page-shell">
+    <div class="auth-page-card">
+        <p class="eyebrow">Create Account</p>
+        <h2>Enter your details</h2>
+
+        <form method="post" action="{{ url_for('register_start') }}" class="auth-form">
+            <label for="full_name">Full Name</label>
+            <input id="full_name" name="full_name" type="text" placeholder="Ariella Mensah" required>
+
+            <label for="reg_email">Email Address</label>
+            <input id="reg_email" name="email" type="email" placeholder="you@example.com" required>
+
+            <label for="reg_password">Password</label>
+            <input id="reg_password" name="password" type="password" minlength="8" placeholder="Minimum 8 characters" required>
+
+            <button type="submit" class="btn-primary">Continue</button>
+        </form>
+
+        <a class="text-link" href="{{ url_for('login_page') }}">Already have an account? Login</a>
+    </div>
+</section>
+{% endblock %}

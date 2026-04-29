@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Atelier Vogue | Login{% endblock %}
+
+{% block content %}
+<section class="insta-shell">
+    <div class="insta-showcase" aria-hidden="true">
+        <div class="insta-phone-frame">
+            <div class="insta-screen">
+                <p class="insta-mini-brand">ATELIER VOGUE</p>
+                <h3>Elegant access to your wardrobe profile.</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="insta-auth-stack">
+        <div class="insta-card">
+            <h1 class="insta-title">Atelier Vogue</h1>
+
+            <form method="post" action="{{ url_for('login_start') }}" class="insta-form">
+                <input id="login_email" name="email" type="email" placeholder="Email address" required>
+                <input id="login_password" name="password" type="password" placeholder="Password" required>
+                <button type="submit" class="insta-login-btn">Log in</button>
+            </form>
+
+            <div class="insta-divider">
+                <span></span>
+                <p>OR</p>
+                <span></span>
+            </div>
+
+            <a class="insta-alt-link" href="{{ url_for('register_page') }}">Create a new account</a>
+        </div>
+
+        <div class="insta-signup-card">
+            <p>Don't have an account? <a href="{{ url_for('register_page') }}">Sign up</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}

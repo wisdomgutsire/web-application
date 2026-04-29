@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Atelier Vogue | Welcome{% endblock %}
+
+{% block content %}
+<section class="insta-shell insta-home-shell">
+	<div class="insta-showcase" aria-hidden="true">
+		<div class="insta-phone-frame">
+			<div class="insta-screen">
+				<img src="{{ home_image_url }}" alt="Atelier Vogue fashion look" class="insta-screen-image" onerror="this.remove()" />
+				<p class="insta-mini-brand">ATELIER VOGUE</p>
+				<h3>Modern fashion with secure member access.</h3>
+			</div>
+		</div>
+	</div>
+
+	<div class="insta-auth-stack">
+		<div class="insta-card insta-home-card">
+			<h1 class="insta-title">Atelier Vogue</h1>
+			<p class="insta-home-subtitle"><span class="home-copy-swap" data-home-copy>Choose how you want to continue</span></p>
+
+			<div class="insta-home-actions">
+				<a href="{{ url_for('register_page') }}" class="insta-choice-btn insta-choice-primary">Create Account</a>
+				<a href="{{ url_for('login_page') }}" class="insta-choice-btn insta-choice-secondary">Login</a>
+			</div>
+		</div>
+
+		<div class="insta-signup-card">
+			<p>Already registered? <a href="{{ url_for('login_page') }}">Log in</a></p>
+		</div>
+	</div>
+</section>
+{% endblock %}
